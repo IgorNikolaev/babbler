@@ -5,7 +5,14 @@ declare(strict_types=1);
 
 require __DIR__ . '/vendor/autoload.php';
 
-use Symfony\Component\Console\Application;
+use App\Babbler;
+use Symfony\Component\Console\Command\Command;
+use Symfony\Component\Console\SingleCommandApplication;
 
-$babbler = new Application();
-$babbler->run();
+new SingleCommandApplication()
+    ->setCode(function (): int {
+        new Babbler()->speak();
+
+        return Command::SUCCESS;
+    })
+    ->run();
