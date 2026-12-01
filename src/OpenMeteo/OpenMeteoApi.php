@@ -4,14 +4,18 @@ declare(strict_types=1);
 
 namespace App\OpenMeteo;
 
-class OpenMeteoApi
+use App\OpenMeteo\DTO\CurrentWeather;
+
+readonly class OpenMeteoApi
 {
     private const string BASE_URL = 'https://api.open-meteo.com/v1';
 
-    public function __construct(private readonly Client $client) {}
+    public function __construct(private Client $client) {}
 
-    public function currentTemp(string $latitude, string $longitude): int
+    public function currentWeather(string $latitude, string $longitude): CurrentWeather
     {
-        return (int) round($this->client->get(self::BASE_URL, 'forecast', ['latitude' => $latitude, 'longitude' => $longitude, 'current' => 'temperature_2m'])['current']['temperature_2m']);
+        $data = $this->client->get(self::BASE_URL, 'forecast', ['latitude' => $latitude, 'longitude' => $longitude, 'current' => 'temperature_2m,weather_code']);
+
+        return new CurrentWeather($data['current']['weather_code'], (int) round($data['current']['temperature_2m']));
     }
 }
