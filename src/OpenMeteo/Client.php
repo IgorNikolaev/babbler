@@ -7,11 +7,11 @@ namespace App\OpenMeteo;
 use GuzzleHttp\ClientInterface;
 use GuzzleHttp\RequestOptions;
 
-class Client
+readonly class Client
 {
     private const int TIMEOUT_SECONDS = 3;
 
-    public function __construct(private readonly ClientInterface $http) {}
+    public function __construct(private ClientInterface $http) {}
 
     public function get(string $baseUrl, string $path, array $query = []): array
     {
