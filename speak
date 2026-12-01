@@ -6,8 +6,17 @@ declare(strict_types=1);
 require __DIR__ . '/vendor/autoload.php';
 
 use App\Babbler;
+use Symfony\Component\Config\FileLocator;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\SingleCommandApplication;
+use Symfony\Component\DependencyInjection\ContainerBuilder;
+use Symfony\Component\DependencyInjection\Loader\PhpFileLoader;
+
+$container = new ContainerBuilder();
+
+new PhpFileLoader($container, new FileLocator(__DIR__ . '/config'))->load('services.php');
+
+$container->compile();
 
 new SingleCommandApplication()
     ->setCode(function (): int {
