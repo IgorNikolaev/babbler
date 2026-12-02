@@ -4,8 +4,6 @@ declare(strict_types=1);
 
 namespace Symfony\Component\DependencyInjection\Loader\Configurator;
 
-use App\Babbler;
-use App\SpeechProvider\CurrentWeatherProvider;
 use GuzzleHttp\Client;
 use GuzzleHttp\ClientInterface;
 

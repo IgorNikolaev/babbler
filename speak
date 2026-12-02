@@ -6,6 +6,7 @@ declare(strict_types=1);
 require __DIR__ . '/vendor/autoload.php';
 
 use App\Babbler;
+use App\DependencyInjection\Compiler\RegisterSpeechProvidersPass;
 use Symfony\Component\Config\FileLocator;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\SingleCommandApplication;
@@ -16,6 +17,7 @@ $container = new ContainerBuilder();
 
 new PhpFileLoader($container, new FileLocator(__DIR__ . '/config'))->load('services.php');
 
+$container->addCompilerPass(new RegisterSpeechProvidersPass());
 $container->compile();
 
 new SingleCommandApplication()
