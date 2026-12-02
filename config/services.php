@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Symfony\Component\DependencyInjection\Loader\Configurator;
 
+use App\Command\SpeakCommand;
 use GuzzleHttp\Client;
 use GuzzleHttp\ClientInterface;
 
@@ -24,5 +25,6 @@ return App::config([
             'resource' => '../src/',
         ],
         ClientInterface::class => ['class' => Client::class],
+        SpeakCommand::class => ['public' => true],
     ],
 ]);
