@@ -13,7 +13,7 @@ class SpeechProviderRegistry
         $this->providers[] = $provider;
     }
 
-    public function getSpeech(): string
+    public function aggregateSpeeches(): string
     {
         return implode(' ', array_map(fn (SpeechProviderInterface $p): string => $p->provideSpeech(), $this->providers));
     }

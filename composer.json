@@ -6,7 +6,8 @@
         "guzzlehttp/guzzle": "^8.6",
         "symfony/config": "^8.2",
         "symfony/console": "^8.1",
-        "symfony/dependency-injection": "^8.2"
+        "symfony/dependency-injection": "^8.2",
+        "symfony/process": "^8.2"
     },
     "require-dev": {
         "symfony/var-dumper": "^8.2"

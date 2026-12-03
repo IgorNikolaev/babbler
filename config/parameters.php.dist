@@ -6,6 +6,7 @@ namespace Symfony\Component\DependencyInjection\Loader\Configurator;
 
 return App::config(['parameters' => [
     'app.providers' => CurrentWeatherProvider::class,
+    'app.command' => 'gtts-cli "%%speech%%" --lang ru | mpg123 -q -',
     'app.latitude' => '55.753673',
     'app.longitude' => '37.619881',
 ]]);

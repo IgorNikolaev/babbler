@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Command;
 
+use App\Babbler;
 use App\SpeechProvider\SpeechProviderRegistry;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
@@ -14,11 +15,15 @@ readonly class SpeakCommand
 {
     public const string NAME = 'app:speak';
 
-    public function __construct(private SpeechProviderRegistry $speechProviderRegistry) {}
+    public function __construct(private Babbler $babbler, private SpeechProviderRegistry $speechProviderRegistry) {}
 
     public function __invoke(SymfonyStyle $io): int
     {
-        $io->comment($this->speechProviderRegistry->getSpeech());
+        $speech = $this->speechProviderRegistry->aggregateSpeeches();
+
+        $io->comment($speech);
+
+        $this->babbler->speak($speech);
 
         return Command::SUCCESS;
     }

@@ -17,6 +17,7 @@ return App::config([
             'autowire' => true,
             'autoconfigure' => true,
             'bind' => [
+                '$command' => param('app.command'),
                 '$latitude' => param('app.latitude'),
                 '$longitude' => param('app.longitude'),
             ],
