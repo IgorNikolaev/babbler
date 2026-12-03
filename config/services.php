@@ -23,6 +23,7 @@ return App::config([
                 '$command' => param('app.command'),
                 '$latitude' => param('app.latitude'),
                 '$longitude' => param('app.longitude'),
+                '$locale' => param('app.locale'),
             ],
         ],
         'App\\' => [
@@ -32,9 +33,6 @@ return App::config([
         SpeakCommand::class => ['public' => true],
         TranslatorInterface::class => [
             'class' => Translator::class,
-            'arguments' => [
-                '$locale' => param('app.locale'),
-            ],
             'calls' => [
                 ['addLoader' => ['php', inline_service(PhpFileLoader::class)]],
                 ['addResource' => ['php', __DIR__ . '/../translations/messages.ru.php', 'ru']],
