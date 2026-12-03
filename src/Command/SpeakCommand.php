@@ -7,6 +7,7 @@ namespace App\Command;
 use App\Babbler;
 use App\SpeechProvider\SpeechProviderRegistry;
 use Symfony\Component\Console\Attribute\AsCommand;
+use Symfony\Component\Console\Attribute\Option;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Style\SymfonyStyle;
 
@@ -17,13 +18,15 @@ readonly class SpeakCommand
 
     public function __construct(private Babbler $babbler, private SpeechProviderRegistry $speechProviderRegistry) {}
 
-    public function __invoke(SymfonyStyle $io): int
+    public function __invoke(SymfonyStyle $io, #[Option(shortcut: 'm')] bool $mute = false): int
     {
         $speech = $this->speechProviderRegistry->aggregateSpeeches();
 
         $io->comment($speech);
 
-        $this->babbler->speak($speech);
+        if (!$mute) {
+            $this->babbler->speak($speech);
+        }
 
         return Command::SUCCESS;
     }
