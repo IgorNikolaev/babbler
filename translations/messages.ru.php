@@ -3,7 +3,13 @@
 declare(strict_types=1);
 
 return [
+    'current_time' => [
+        'hours' => 'час | часа | часов',
+        'minutes' => 'минута | минуты | минут',
+        'exactly' => 'ровно',
+    ],
     'current_weather' => [
+        'speech' => 'На улице %temperature%, %code%',
         'code' => [
             'ClearSky' => 'ясно',
             'MainlyClear' => 'преимущественно ясно',
@@ -35,6 +41,5 @@ return [
             'HeavyThunderstorm' => 'сильная гроза',
             'ThunderstormWithHeavyHail' => 'гроза с сильным градом',
         ],
-        'speech' => 'На улице %temperature%, %code%.'
     ],
 ];
