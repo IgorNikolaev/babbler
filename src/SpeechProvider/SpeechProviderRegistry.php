@@ -6,6 +6,9 @@ namespace App\SpeechProvider;
 
 class SpeechProviderRegistry
 {
+    /**
+     * @var array<SpeechProviderInterface>
+     */
     private array $providers = [];
 
     public function register(SpeechProviderInterface $provider): void
@@ -15,6 +18,16 @@ class SpeechProviderRegistry
 
     public function aggregateSpeeches(): string
     {
-        return implode('. ', array_map(fn (SpeechProviderInterface $p): string => $p->provideSpeech(), $this->providers));
+        $speeches = [];
+
+        foreach ($this->providers as $provider) {
+            try {
+                $speeches[] = $provider->provideSpeech();
+            } catch (\Throwable) {
+                // TODO: Log.
+            }
+        }
+
+        return implode('. ', $speeches);
     }
 }
