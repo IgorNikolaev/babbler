@@ -5,10 +5,16 @@ declare(strict_types=1);
 namespace App\OpenMeteo;
 
 use GuzzleHttp\ClientInterface;
+use GuzzleHttp\Exception\GuzzleException;
 use GuzzleHttp\RequestOptions;
+use Psr\Http\Message\ResponseInterface;
 
 readonly class Client
 {
+    private const int RETRY_COUNT = 10;
+
+    private const int RETRY_DELAY_SECONDS = 5;
+
     private const int TIMEOUT_SECONDS = 3;
 
     public function __construct(private ClientInterface $http) {}
@@ -20,7 +26,7 @@ readonly class Client
 
     private function request(string $method, string $baseUrl, string $path, array $options): array
     {
-        $contents = $this->http->request($method, $baseUrl . '/' . $path, array_merge([
+        $contents = $this->sendRequest($method, $baseUrl . '/' . $path, array_merge([
             RequestOptions::CONNECT_TIMEOUT => self::TIMEOUT_SECONDS,
             RequestOptions::TIMEOUT => self::TIMEOUT_SECONDS,
         ], $options))->getBody()->getContents();
@@ -32,5 +38,25 @@ readonly class Client
         }
 
         return $data;
+    }
+
+    private function sendRequest(string $method, string $url, array $options): ResponseInterface
+    {
+        $lastError = '';
+
+        for ($retries = 0; $retries < self::RETRY_COUNT; $retries++) {
+            $o = $options;
+
+            if ($retries > 0) {
+                $o = array_merge([RequestOptions::DELAY => self::RETRY_DELAY_SECONDS * 1000], $o);
+            }
+            try {
+                return $this->http->request($method, $url, $o);
+            } catch (GuzzleException $ex) {
+                $lastError = $ex->getMessage();
+            }
+        }
+
+        throw new \RuntimeException(sprintf('Unable to send request to %s: %s.', $url, $lastError));
     }
 }
