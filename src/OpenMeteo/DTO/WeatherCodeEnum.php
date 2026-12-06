@@ -35,4 +35,9 @@ enum WeatherCodeEnum: int
     case ThunderstormWithSlightHail = 96;
     case HeavyThunderstorm = 97;
     case ThunderstormWithHeavyHail = 99;
+
+    public function getTitle(): string
+    {
+        return 'enum.weather_code.' . $this->name;
+    }
 }

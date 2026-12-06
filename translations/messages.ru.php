@@ -3,19 +3,8 @@
 declare(strict_types=1);
 
 return [
-    'current_time' => [
-        'hours' => 'час | часа | часов',
-        'minutes' => 'минута | минуты | минут',
-        'exactly' => 'ровно',
-    ],
-    'current_weather' => [
-        'speech' => 'На улице %temperature%, %code%',
-    ],
-    'tomorrow_weather' => [
-        'speech' => 'Завтра %temperature_max%, %code%',
-    ],
-    'weather' => [
-        'code' => [
+    'enum' => [
+        'weather_code' => [
             'ClearSky' => 'ясно',
             'MainlyClear' => 'преимущественно ясно',
             'PartlyCloudy' => 'мало облачно',
@@ -45,6 +34,19 @@ return [
             'ThunderstormWithSlightHail' => 'гроза с градом',
             'HeavyThunderstorm' => 'сильная гроза',
             'ThunderstormWithHeavyHail' => 'гроза с сильным градом',
+        ],
+    ],
+    'provider' => [
+        'current_time' => [
+            'hours' => 'час | часа | часов',
+            'minutes' => 'минута | минуты | минут',
+            'exactly' => 'ровно',
+        ],
+        'current_weather' => [
+            'speech' => 'На улице %temperature%, %code%',
+        ],
+        'tomorrow_weather' => [
+            'speech' => 'Завтра %temperature_max%, %code%',
         ],
     ],
 ];

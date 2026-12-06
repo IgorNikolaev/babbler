@@ -25,9 +25,9 @@ readonly class CurrentWeatherProvider implements SpeechProviderInterface
     {
         $weather = $this->openMeteoApi->currentWeather($this->latitude, $this->longitude);
 
-        return $this->translator->trans('current_weather.speech', [
+        return $this->translator->trans('provider.current_weather.speech', [
             '%temperature%' => TemperatureFormatter::formatTemperature($weather->temperature),
-            '%code%' => $this->translator->trans('weather.code.' . $weather->code->name),
+            '%code%' => $this->translator->trans($weather->code->getTitle()),
         ]);
     }
 }

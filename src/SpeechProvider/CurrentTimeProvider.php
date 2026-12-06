@@ -20,14 +20,14 @@ readonly class CurrentTimeProvider implements SpeechProviderInterface
 
         $hours = (int) $now->format('h');
 
-        $parts = [$hours, $this->translator->trans('current_time.hours', ['%count%' => $hours])];
+        $parts = [$hours, $this->translator->trans('provider.current_time.hours', ['%count%' => $hours])];
 
         $minutes = (int) $now->format('i');
 
         if ($minutes === 0) {
-            $parts[] = $this->translator->trans('current_time.exactly');
+            $parts[] = $this->translator->trans('provider.current_time.exactly');
         } else {
-            $parts = [...$parts, $minutes, $this->translator->trans('current_time.minutes', ['%count%' => $minutes])];
+            $parts = [...$parts, $minutes, $this->translator->trans('provider.current_time.minutes', ['%count%' => $minutes])];
         }
         
         return implode(' ', $parts);
