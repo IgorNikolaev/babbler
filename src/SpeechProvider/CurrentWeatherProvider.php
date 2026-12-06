@@ -10,6 +10,8 @@ use Symfony\Contracts\Translation\TranslatorInterface;
 
 readonly class CurrentWeatherProvider implements SpeechProviderInterface
 {
+    use NameTrait;
+
     public function __construct(
         private OpenMeteoApi $openMeteoApi,
         private TranslatorInterface $translator,

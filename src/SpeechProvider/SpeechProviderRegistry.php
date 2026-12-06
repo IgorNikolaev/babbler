@@ -16,11 +16,14 @@ class SpeechProviderRegistry
         $this->providers[] = $provider;
     }
 
-    public function aggregateSpeeches(): string
+    /**
+     * @param array<string> $providerNames
+     */
+    public function aggregateSpeeches(array $providerNames = []): string
     {
         $speeches = [];
 
-        foreach ($this->providers as $provider) {
+        foreach ($this->iterateProviders($providerNames) as $provider) {
             try {
                 $speeches[] = $provider->provideSpeech();
             } catch (\Throwable) {
@@ -29,5 +32,31 @@ class SpeechProviderRegistry
         }
 
         return implode('. ', $speeches);
+    }
+
+    /**
+     * @param array<string> $providerNames
+     * 
+     * @return iterable<SpeechProviderInterface>
+     */
+    private function iterateProviders(array $providerNames): iterable
+    {
+        if (empty($providerNames)) {
+            return $this->providers;
+        }
+        foreach ($providerNames as $key => $name) {
+            foreach ($this->providers as $provider) {
+                if ($provider->getName() === $name) {
+                    unset($providerNames[$key]);
+
+                    yield $provider;
+
+                    continue 2;
+                }
+            }
+        }
+        if (!empty($providerNames)) {
+            throw new \InvalidArgumentException(sprintf('Speech providers "%s" do not exist.', implode('", "', $providerNames)));
+        }
     }
 }

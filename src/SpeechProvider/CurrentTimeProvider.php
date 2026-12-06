@@ -9,6 +9,8 @@ use Symfony\Contracts\Translation\TranslatorInterface;
 
 readonly class CurrentTimeProvider implements SpeechProviderInterface
 {
+    use NameTrait;
+
     public function __construct(private TranslatorInterface $translator) {}
 
     #[Override]

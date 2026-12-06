@@ -7,4 +7,6 @@ namespace App\SpeechProvider;
 interface SpeechProviderInterface
 {
     public function provideSpeech(): string;
+
+    public function getName(): string;
 }
