@@ -42,7 +42,9 @@ class SpeechProviderRegistry
     private function iterateProviders(array $providerNames): iterable
     {
         if (empty($providerNames)) {
-            return $this->providers;
+            foreach ($this->providers as $provider) {
+                yield $provider;
+            }
         }
         foreach ($providerNames as $key => $name) {
             foreach ($this->providers as $provider) {
