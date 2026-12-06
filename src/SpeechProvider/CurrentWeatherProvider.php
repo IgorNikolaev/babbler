@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\SpeechProvider;
 
 use App\OpenMeteo\OpenMeteoApi;
+use App\Utils\TemperatureFormatter;
 use Override;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
@@ -24,15 +25,9 @@ readonly class CurrentWeatherProvider implements SpeechProviderInterface
     {
         $weather = $this->openMeteoApi->currentWeather($this->latitude, $this->longitude);
 
-        $temperature = (string) $weather->temperature;
-
-        if ($weather->temperature > 0) {
-            $temperature = '+' . $temperature;
-        }
-
         return $this->translator->trans('current_weather.speech', [
-            '%temperature%' => $temperature,
-            '%code%' => $this->translator->trans('current_weather.code.' . $weather->code->name),
+            '%temperature%' => TemperatureFormatter::formatTemperature($weather->temperature),
+            '%code%' => $this->translator->trans('weather.code.' . $weather->code->name),
         ]);
     }
 }

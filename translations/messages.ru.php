@@ -10,6 +10,11 @@ return [
     ],
     'current_weather' => [
         'speech' => 'На улице %temperature%, %code%',
+    ],
+    'tomorrow_weather' => [
+        'speech' => 'Завтра %temperature_max%, %code%',
+    ],
+    'weather' => [
         'code' => [
             'ClearSky' => 'ясно',
             'MainlyClear' => 'преимущественно ясно',
