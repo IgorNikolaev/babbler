@@ -1,2 +1,4 @@
+/.phpunit.cache/
 /config/parameters.php
+/coverage/
 /vendor/
