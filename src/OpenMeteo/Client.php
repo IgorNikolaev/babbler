@@ -19,11 +19,21 @@ readonly class Client
 
     public function __construct(private ClientInterface $http) {}
 
+    /**
+     * @param array<string, mixed> $query
+     * 
+     * @return array<mixed>
+     */
     public function get(string $baseUrl, string $path, array $query = []): array
     {
         return $this->request('GET', $baseUrl, $path, [RequestOptions::QUERY => $query]);
     }
 
+    /**
+     * @param array<string, mixed> $options
+     * 
+     * @return array<mixed>
+     */
     private function request(string $method, string $baseUrl, string $path, array $options): array
     {
         $contents = $this->sendRequest($method, $baseUrl . '/' . $path, array_merge([
@@ -40,6 +50,9 @@ readonly class Client
         return $data;
     }
 
+    /**
+     * @param array<string, mixed> $options
+     */
     private function sendRequest(string $method, string $url, array $options): ResponseInterface
     {
         $lastError = '';
