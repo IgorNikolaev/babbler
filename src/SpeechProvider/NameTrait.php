@@ -8,6 +8,6 @@ trait NameTrait
 {
     public function getName(): string
     {
-        return preg_replace('/^.*\\\\|Provider$/', '', $this::class);
+        return (string) preg_replace('/^.*\\\\|Provider$/', '', $this::class);
     }
 }
