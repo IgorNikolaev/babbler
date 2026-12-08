@@ -4,6 +4,7 @@
     },
     "require": {
         "guzzlehttp/guzzle": "^8.6",
+        "monolog/monolog": "^3.13",
         "symfony/config": "^8.2",
         "symfony/console": "^8.1",
         "symfony/dependency-injection": "^8.2",
