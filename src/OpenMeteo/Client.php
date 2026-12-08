@@ -8,6 +8,7 @@ use GuzzleHttp\ClientInterface;
 use GuzzleHttp\Exception\GuzzleException;
 use GuzzleHttp\RequestOptions;
 use Psr\Http\Message\ResponseInterface;
+use Psr\Log\LoggerInterface;
 
 readonly class Client
 {
@@ -17,7 +18,7 @@ readonly class Client
 
     private const int TIMEOUT_SECONDS = 3;
 
-    public function __construct(private ClientInterface $http) {}
+    public function __construct(private ClientInterface $http, private LoggerInterface $logger) {}
 
     /**
      * @param array<string, mixed> $query
@@ -66,10 +67,12 @@ readonly class Client
             try {
                 return $this->http->request($method, $url, $o);
             } catch (GuzzleException $ex) {
+                $this->logger->error('Unable to send request to Open-Meteo API.', ['message' => $ex->getMessage(), 'url' => $url]);
+
                 $lastError = $ex->getMessage();
             }
         }
 
-        throw new \RuntimeException(sprintf('Unable to send request to %s: %s.', $url, $lastError));
+        throw new \RuntimeException(sprintf('Unable to send request to Open-Meteo API URL %s: %s.', $url, $lastError));
     }
 }

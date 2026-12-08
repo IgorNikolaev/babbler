@@ -4,12 +4,16 @@ declare(strict_types=1);
 
 namespace App\SpeechProvider;
 
+use Psr\Log\LoggerInterface;
+
 class SpeechProviderRegistry
 {
     /**
      * @var array<SpeechProviderInterface>
      */
     private array $providers = [];
+
+    public function __construct(private readonly LoggerInterface $logger) {}
 
     public function register(SpeechProviderInterface $provider): void
     {
@@ -26,8 +30,11 @@ class SpeechProviderRegistry
         foreach ($this->iterateProviders($providerNames) as $provider) {
             try {
                 $speeches[] = $provider->provideSpeech();
-            } catch (\Throwable) {
-                // TODO: Log.
+            } catch (\Throwable $ex) {
+                $this->logger->error('Unable to get speech from provider.', [
+                    'message' => $ex->getMessage(),
+                    'provider' => $provider->getName(),
+                ]);
             }
         }
 
