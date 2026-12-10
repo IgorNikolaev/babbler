@@ -10,7 +10,7 @@ return [
             'PartlyCloudy' => 'мало облачно',
             'Overcast' => 'пасмурно',
             'Fog' => 'туман',
-            'DepositingRimeFog' => 'иней',
+            'DepositingRimeFog' => 'туман, изморозь',
             'LightDrizzle' => 'небольшая морось',
             'ModerateDrizzle' => 'морось',
             'DenseDrizzle' => 'сильная морось',
