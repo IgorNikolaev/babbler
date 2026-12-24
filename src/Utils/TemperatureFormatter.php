@@ -6,13 +6,11 @@ namespace App\Utils;
 
 final class TemperatureFormatter
 {
-    public static function formatTemperature(float $temperature): string
+    public static function formatTemperature(int $temperature): string
     {
-        $rounded = (int) round($temperature);
+        $formatted = (string) $temperature;
 
-        $formatted = (string) $rounded;
-
-        if ($rounded > 0) {
+        if ($temperature > 0) {
             $formatted = '+' . $formatted;
         }
 

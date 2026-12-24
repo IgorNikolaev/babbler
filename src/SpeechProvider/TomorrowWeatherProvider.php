@@ -26,7 +26,7 @@ readonly class TomorrowWeatherProvider implements SpeechProviderInterface
         $weather = $this->openMeteoApi->tomorrowWeather($this->latitude, $this->longitude);
 
         return $this->translator->trans('provider.tomorrow_weather.speech', [
-            '%temperature_max%' => TemperatureFormatter::formatTemperature($weather->temperatureMax),
+            '%temperature_max%' => TemperatureFormatter::formatTemperature($weather->temperature),
             '%code%' => $this->translator->trans($weather->code->getTitle()),
         ]);
     }
