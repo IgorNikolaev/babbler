@@ -20,12 +20,12 @@ readonly class TimeProvider implements SpeechProviderInterface
 
         $hours = (int) $now->format('h');
 
-        $parts = [$hours, $this->translator->trans('provider.current_time.hours', ['%count%' => $hours])];
+        $parts = [$hours, $this->translator->trans('provider.time.hours', ['%count%' => $hours])];
 
         $minutes = (int) $now->format('i');
 
         if ($minutes > 0) {
-            $parts = [...$parts, $minutes, $this->translator->trans('provider.current_time.minutes', ['%count%' => $minutes])];
+            $parts = [...$parts, $minutes, $this->translator->trans('provider.time.minutes', ['%count%' => $minutes])];
         }
         
         return implode(' ', $parts);

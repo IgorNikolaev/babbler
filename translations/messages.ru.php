@@ -37,7 +37,7 @@ return [
         ],
     ],
     'provider' => [
-        'current_time' => [
+        'time' => [
             'hours' => 'час | часа | часов',
             'minutes' => 'минута | минуты | минут',
         ],
