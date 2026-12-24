@@ -41,11 +41,10 @@ return [
             'hours' => 'час | часа | часов',
             'minutes' => 'минута | минуты | минут',
         ],
-        'current_weather' => [
-            'speech' => 'На улице %temperature%, %code%',
-        ],
-        'tomorrow_weather' => [
-            'speech' => 'Завтра %temperature_max%, %code%',
+        'weather' => [
+            'current' => 'На улице %temperature%, %code%',
+            'equal' => 'Завтра так же',
+            'tomorrow' => 'Завтра %temperature%, %code%',
         ],
     ],
 ];
