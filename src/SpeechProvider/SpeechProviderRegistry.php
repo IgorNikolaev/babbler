@@ -35,7 +35,7 @@ class SpeechProviderRegistry
                     $speeches[] = $speech;
                 }
             } catch (\Throwable $ex) {
-                $this->logger->error('Unable to get speech from provider.', [
+                $this->logger->error('Unable to get speeches from provider.', [
                     'message' => $ex->getMessage(),
                     'provider' => $provider->getName(),
                 ]);
