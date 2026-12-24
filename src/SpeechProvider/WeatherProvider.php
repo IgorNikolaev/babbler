@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\SpeechProvider;
 
+use App\OpenMeteo\DTO\WeatherForecast;
 use App\OpenMeteo\OpenMeteoApi;
 use Override;
 use Symfony\Contracts\Translation\TranslatorInterface;
@@ -26,20 +27,22 @@ readonly class WeatherProvider implements SpeechProviderInterface
         $tomorrow = $this->openMeteoApi->tomorrowWeather($this->latitude, $this->longitude);
 
         return implode('. ', [
-            $this->translator->trans('provider.weather.current', [
-                '%temperature%' => $this->formatTemperature($current->temperature),
-                '%code%' => $this->translator->trans($current->code->getTitle()),
-            ]),
+            $this->translate($current, 'current'),
             $tomorrow->equals($current)
                 ? $this->translator->trans('provider.weather.equal')
-                : $this->translator->trans('provider.weather.tomorrow', [
-                    '%temperature%' => $this->formatTemperature($tomorrow->temperature),
-                    '%code%' => $this->translator->trans($tomorrow->code->getTitle()),
-                ]),
+                : $this->translate($tomorrow, 'tomorrow'),
         ]);
     }
 
-    private function formatTemperature(int $temperature): string
+    private function translate(WeatherForecast $forecast, string $id): string
+    {
+        return $this->translator->trans('provider.weather.' . $id, [
+            '%temperature%' => $this->format($forecast->temperature),
+            '%code%' => $this->translator->trans($forecast->code->getTitle()),
+        ]);
+    }
+
+    private function format(int $temperature): string
     {
         $formatted = (string) $temperature;
 
