@@ -40,7 +40,6 @@ return [
         'current_time' => [
             'hours' => 'час | часа | часов',
             'minutes' => 'минута | минуты | минут',
-            'exactly' => 'ровно',
         ],
         'current_weather' => [
             'speech' => 'На улице %temperature%, %code%',

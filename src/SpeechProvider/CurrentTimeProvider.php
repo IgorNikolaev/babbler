@@ -24,9 +24,7 @@ readonly class CurrentTimeProvider implements SpeechProviderInterface
 
         $minutes = (int) $now->format('i');
 
-        if ($minutes === 0) {
-            $parts[] = $this->translator->trans('provider.current_time.exactly');
-        } else {
+        if ($minutes > 0) {
             $parts = [...$parts, $minutes, $this->translator->trans('provider.current_time.minutes', ['%count%' => $minutes])];
         }
         
