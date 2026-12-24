@@ -7,7 +7,7 @@ namespace App\SpeechProvider;
 use Override;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
-readonly class CurrentTimeProvider implements SpeechProviderInterface
+readonly class TimeProvider implements SpeechProviderInterface
 {
     use NameTrait;
 
