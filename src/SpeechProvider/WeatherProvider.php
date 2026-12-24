@@ -21,17 +21,18 @@ readonly class WeatherProvider implements SpeechProviderInterface
     ) {}
 
     #[Override]
-    public function provideSpeech(): string
+    public function provideSpeeches(): iterable
     {
         $current = $this->openMeteoApi->currentWeather($this->latitude, $this->longitude);
         $tomorrow = $this->openMeteoApi->tomorrowWeather($this->latitude, $this->longitude);
 
-        return implode('. ', [
-            $this->translate($current, 'current'),
-            $tomorrow->equals($current)
-                ? $this->translator->trans('provider.weather.equal')
-                : $this->translate($tomorrow, 'tomorrow'),
-        ]);
+        yield $this->translate($current, 'current');
+
+        if ($tomorrow->equals($current)) {
+            yield $this->translator->trans('provider.weather.equal');
+        }
+
+        yield $this->translate($tomorrow, 'tomorrow');
     }
 
     private function translate(WeatherForecast $forecast, string $id): string

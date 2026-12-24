@@ -6,7 +6,10 @@ namespace App\SpeechProvider;
 
 interface SpeechProviderInterface
 {
-    public function provideSpeech(): string;
+    /**
+     * @return iterable<string>
+     */
+    public function provideSpeeches(): iterable;
 
     public function getName(): string;
 }

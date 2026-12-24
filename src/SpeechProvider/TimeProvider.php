@@ -14,7 +14,7 @@ readonly class TimeProvider implements SpeechProviderInterface
     public function __construct(private TranslatorInterface $translator) {}
 
     #[Override]
-    public function provideSpeech(): string
+    public function provideSpeeches(): iterable
     {
         $now = new \DateTime();
 
@@ -28,6 +28,6 @@ readonly class TimeProvider implements SpeechProviderInterface
             $parts = [...$parts, $minutes, $this->translator->trans('provider.time.minutes', ['%count%' => $minutes])];
         }
         
-        return implode(' ', $parts);
+        yield implode(' ', $parts);
     }
 }

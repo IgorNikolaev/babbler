@@ -8,6 +8,8 @@ use Psr\Log\LoggerInterface;
 
 class SpeechProviderRegistry
 {
+    private const string SEPARATOR = '. ';
+
     /**
      * @var array<SpeechProviderInterface>
      */
@@ -29,7 +31,9 @@ class SpeechProviderRegistry
 
         foreach ($this->iterateProviders($providerNames) as $provider) {
             try {
-                $speeches[] = $provider->provideSpeech();
+                foreach ($provider->provideSpeeches() as $speech) {
+                    $speeches[] = $speech;
+                }
             } catch (\Throwable $ex) {
                 $this->logger->error('Unable to get speech from provider.', [
                     'message' => $ex->getMessage(),
@@ -38,7 +42,7 @@ class SpeechProviderRegistry
             }
         }
 
-        return implode('. ', $speeches);
+        return implode(self::SEPARATOR, $speeches);
     }
 
     /**
