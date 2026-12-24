@@ -43,7 +43,7 @@ return [
         ],
         'weather' => [
             'current' => 'На улице %temperature%, %code%',
-            'equal' => 'Завтра так же',
+            'equal' => 'Завтра также',
             'tomorrow' => 'Завтра %temperature%, %code%',
         ],
     ],

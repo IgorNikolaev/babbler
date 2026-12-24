@@ -30,6 +30,8 @@ readonly class WeatherProvider implements SpeechProviderInterface
 
         if ($tomorrow->equals($current)) {
             yield $this->translator->trans('provider.weather.equal');
+
+            return;
         }
 
         yield $this->translate($tomorrow, 'tomorrow');
