@@ -6,5 +6,5 @@ namespace App\OpenMeteo\DTO;
 
 readonly class WeatherForecast
 {
-    public function __construct(public WeatherCodeEnum $code, public float $temperatureMax) {}
+    public function __construct(public WeatherCodeEnum $code, public float $temperature) {}
 }

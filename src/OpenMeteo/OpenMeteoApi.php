@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App\OpenMeteo;
 
-use App\OpenMeteo\DTO\CurrentWeather;
 use App\OpenMeteo\DTO\WeatherCodeEnum;
 use App\OpenMeteo\DTO\WeatherForecast;
 
@@ -14,7 +13,7 @@ readonly class OpenMeteoApi
 
     public function __construct(private Client $client) {}
 
-    public function currentWeather(string $latitude, string $longitude): CurrentWeather
+    public function currentWeather(string $latitude, string $longitude): WeatherForecast
     {
         $data = $this->client->get(self::BASE_URL, 'forecast', [
             'latitude' => $latitude,
@@ -22,7 +21,7 @@ readonly class OpenMeteoApi
             'current' => 'temperature_2m,weather_code',
         ]);
 
-        return new CurrentWeather(WeatherCodeEnum::from($data['current']['weather_code']), $data['current']['temperature_2m']);
+        return new WeatherForecast(WeatherCodeEnum::from($data['current']['weather_code']), $data['current']['temperature_2m']);
     }
 
     public function tomorrowWeather(string $latitude, string $longitude): WeatherForecast
