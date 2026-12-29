@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\OpenMeteo\DTO;
 
-readonly class WeatherForecast
+readonly class Forecast
 {
     public int $temperature;
 
@@ -13,7 +13,7 @@ readonly class WeatherForecast
         $this->temperature = (int) round($temperature);
     }
 
-    public function compare(WeatherForecast $other): ForecastEqualityEnum
+    public function compare(Forecast $other): ForecastEqualityEnum
     {
         if ($other->code === $this->code and $other->temperature === $this->temperature) {
             return ForecastEqualityEnum::Full;
