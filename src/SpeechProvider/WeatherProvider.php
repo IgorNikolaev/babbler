@@ -27,14 +27,7 @@ readonly class WeatherProvider implements SpeechProviderInterface
         $tomorrow = $this->openMeteoApi->tomorrowWeather($this->latitude, $this->longitude);
 
         yield $this->translate($current, 'current');
-
-        if ($tomorrow->equals($current)) {
-            yield $this->translator->trans('provider.weather.equal');
-
-            return;
-        }
-
-        yield $this->translate($tomorrow, 'tomorrow');
+        yield $this->translate($tomorrow, 'tomorrow.equality.' . $tomorrow->compare($current)->name);
     }
 
     private function translate(WeatherForecast $forecast, string $id): string

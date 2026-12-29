@@ -43,8 +43,14 @@ return [
         ],
         'weather' => [
             'current' => 'На улице %temperature%, %code%',
-            'equal' => 'Завтра также',
-            'tomorrow' => 'Завтра %temperature%, %code%',
+            'tomorrow' => [
+                'equality' => [
+                    'None' => 'Завтра %temperature%, %code%',
+                    'Full' => 'Завтра также',
+                    'Code' => 'Завтра %temperature%, тоже %code%',
+                    'Temperature' => 'Завтра тоже %temperature%, %code%',
+                ],
+            ],
         ],
     ],
 ];

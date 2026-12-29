@@ -12,9 +12,19 @@ readonly class WeatherForecast
     {
         $this->temperature = (int) round($temperature);
     }
-    
-    public function equals(WeatherForecast $other): bool
+
+    public function compare(WeatherForecast $other): ForecastEqualityEnum
     {
-        return $other->code === $this->code and $other->temperature === $this->temperature;
+        if ($other->code === $this->code and $other->temperature === $this->temperature) {
+            return ForecastEqualityEnum::Full;
+        }
+        if ($other->code === $this->code) {
+            return ForecastEqualityEnum::Code;
+        }
+        if ($other->temperature === $this->temperature) {
+            return ForecastEqualityEnum::Temperature;
+        }
+
+        return ForecastEqualityEnum::None;
     }
 }
